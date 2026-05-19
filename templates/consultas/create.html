@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm max-width-600 mx-auto">
+    <div class="card-header bg-success text-white">
+        <h4 class="mb-0">Registrar Nueva Consulta Médica</h4>
+    </div>
+    <form method="POST" class="card-body row g-3">
+        <div class="col-md-12">
+            <label class="form-label">Fecha de Atención</label>
+            <input type="date" name="fecha" class="form-control" required>
+        </div>
+        
+        <div class="col-md-12">
+            <label class="form-label">Seleccionar Médico de Cabecera</label>
+            <select name="id_medico" class="form-select" required>
+                <option value="" disabled selected>Seleccione un profesional</option>
+                {% for m in medicos %}
+                <option value="{{ m.id_medico }}">Dr(a). {{ m.nombre }} — ({{ m.especialidad }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-12">
+            <label class="form-label">Seleccionar Paciente</label>
+            <select name="id_paciente" class="form-select" required>
+                <option value="" disabled selected>Seleccione un paciente</option>
+                {% for p in pacientes %}
+                <option value="{{ p.id_paciente }}">{{ p.nombre }} (Edad: {{ p.edad }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-12">
+            <label class="form-label">Diagnóstico Clínico</label>
+            <textarea name="diagnostico" class="form-control" rows="3" placeholder="Escriba el cuadro clínico..." required></textarea>
+        </div>
+
+        <div class="col-md-12">
+            <label class="form-label">Tratamiento Asignado</label>
+            <textarea name="tratamiento" class="form-control" rows="3" placeholder="Detalle la medicación o pasos a seguir..." required></textarea>
+        </div>
+
+        <div class="col-12 d-flex justify-content-between mt-4">
+            <a href="{{ url_for('consulta_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">Guardar Registro</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

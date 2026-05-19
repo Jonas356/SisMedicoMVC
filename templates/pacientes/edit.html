@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 500px;">
+    <div class="card-header bg-warning text-dark"><h5>Modificar Ficha de Paciente</h5></div>
+    <form method="POST" class="card-body row g-3">
+        <div class="col-12"><label class="form-label">Nombre</label><input type="text" name="nombre" class="form-control" value="{{ paciente.nombre }}" required></div>
+        <div class="col-12"><label class="form-label">Edad</label><input type="number" name="edad" class="form-control" value="{{ paciente.edad }}" required></div>
+        <div class="col-12"><label class="form-label">Dirección</label><input type="text" name="direccion" class="form-control" value="{{ paciente.direccion or '' }}"></div>
+        <div class="col-12"><label class="form-label">Teléfono</label><input type="text" name="telefono" class="form-control" value="{{ paciente.telefono or '' }}"></div>
+        <div class="col-12 d-flex justify-content-between mt-4">
+            <a href="{{ url_for('paciente_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

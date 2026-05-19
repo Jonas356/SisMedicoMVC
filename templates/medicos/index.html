@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Personal Medico Registrado</h2>
+    <a href="{{ url_for('medico_bp.create') }}" class="btn btn-primary">Registrar Medico</a>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover bg-white mb-0 border">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre Profesional</th>
+                <th>Especialidad Medica</th>
+                <th>Telefono de Contacto</th>
+                <th>Correo Electrónico</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in medicos %}
+            <tr>
+                <td><strong>{{ m.nombre }}</strong></td>
+                <td><span class="badge bg-info text-dark">{{ m.especialidad }}</span></td>
+                <td>{{ m.telefono or 'No asignado' }}</td>
+                <td>{{ m.correo or 'No asignado' }}</td>
+                <td class="text-center">
+                    <a href="{{ url_for('medico_bp.edit', id=m.id_medico) }}" class="btn btn-sm btn-warning me-2">Editar</a>
+                    <a href="{{ url_for('medico_bp.delete', id=m.id_medico) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Está seguro de dar de baja a este médico? Al hacerlo se eliminarán sus consultas asociadas.')">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-3">No hay médicos registrados en el sistema</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
